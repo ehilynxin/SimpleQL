@@ -14,10 +14,10 @@ update and delete rows and manage database connections.
 Here is a working example:
 
 ```java
-package dev.efekos.simple_ql;
+package dev.ehilynxin.simple_ql;
 
-import dev.efekos.simple_ql.data.Database;
-import dev.efekos.simple_ql.data.Table;
+import dev.ehilynxin.simple_ql.data.Database;
+import dev.ehilynxin.simple_ql.data.Table;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -27,7 +27,7 @@ public class SimpleQLExample {
 
     public static void main(String[] args) throws Exception {
         // Database connection. Database name, username and password is ignored since this is SQLite.
-        Database database = SimpleQL.createDatabase("jdbc:sqlite:my.db","simpleql","admin","12345678");
+        Database database = SimpleQL.createDatabase("jdbc:sqlite:my.db", "simpleql", "admin", "12345678");
         database.connect();
 
         // Getting tables.
@@ -38,10 +38,10 @@ public class SimpleQLExample {
         Customer customer = customers.insertRow(c -> {
             c.setId(id);
             c.setName("John Doe");
-            c.setMoney(new CustomerMoney(50,0));
+            c.setMoney(new CustomerMoney(50, 0));
             c.setGender(CustomerGender.FEMALE);
         });
-        
+
         // Getting data.
         Optional<Customer> row = customers.getRow(id);
 
@@ -53,7 +53,7 @@ public class SimpleQLExample {
                 .limit(10)
                 .getQuery()
         );
-        
+
         // Updating data.
         customer.setName("John Boe");
         CustomerMoney money = customer.getMoney();
@@ -74,7 +74,7 @@ public class SimpleQLExample {
 ```
 
 > [!NOTE]
-> You can look at the full example [here](https://github.com/efekos/SimpleQL/tree/v1.0/src/test/java/dev/efekos/simple_ql).
+> You can look at the full example [here](https://github.com/ehilynxin/SimpleQL/tree/v1.0/src/test/java/dev/efekos/simple_ql).
 
 # Installation
 

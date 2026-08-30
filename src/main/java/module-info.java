@@ -1,11 +1,11 @@
 module SimpleQL {
     requires java.sql;
     requires org.slf4j;
-    exports dev.efekos.simple_ql;
-    exports dev.efekos.simple_ql.exception;
-    exports dev.efekos.simple_ql.annotation;
-    exports dev.efekos.simple_ql.data;
-    exports dev.efekos.simple_ql.implementor;
-    exports dev.efekos.simple_ql.query;
-    exports dev.efekos.simple_ql.thread;
+    exports dev.ehilynxin.simple_ql;
+    exports dev.ehilynxin.simple_ql.exception;
+    exports dev.ehilynxin.simple_ql.annotation;
+    exports dev.ehilynxin.simple_ql.data;
+    exports dev.ehilynxin.simple_ql.implementor;
+    exports dev.ehilynxin.simple_ql.query;
+    exports dev.ehilynxin.simple_ql.thread;
 }
