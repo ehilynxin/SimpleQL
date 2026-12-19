@@ -4,21 +4,34 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>dev.efekos</groupId>
+    <groupId>in.ehilynx</groupId>
     <artifactId>SimpleQL</artifactId>
     <version>1.1.1</version>
+    <description>Simplified SQL library</description>
+    <licenses>
+        <license>
+            <name>MIT</name>
+            <url>https://github.com/ehilynxin/SimpleQL/blob/master/LICENSE.md</url>
+        </license>
+    </licenses>
+    <url>https://github.com/ehilynxin/SimpleQL</url>
+    <developers>
+        <developer>
+            <name>EhiLynxin</name>
+            <url>https://ehilynx.in/</url>
+            <id>ehilynxin</id>
+        </developer>
+    </developers>
+    <name>SimpleQL</name>
+    <scm>
+        <url>${project.url}</url>
+    </scm>
 
     <properties>
         <java_version>17</java_version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
-    <distributionManagement>
-        <repository>
-            <id>efekosdev</id>
-            <url>file://C:\EfekosDev\Maven</url>
-        </repository>
-    </distributionManagement>
 
     <build>
         <plugins>
@@ -35,11 +48,51 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-source-plugin</artifactId>
                 <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
                 <version>3.8.0</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <version>0.5.0</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <autoPublish>false</autoPublish>
+                    <deploymentName>${project.artifactId}:${project.version}</deploymentName>
+                    <waitUntil>validated</waitUntil>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-gpg-plugin</artifactId>
+                <version>1.6</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>sign</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <executable>C:\Program Files\GnuPG\bin\gpg.exe</executable>
+                </configuration>
             </plugin>
         </plugins>
     </build>

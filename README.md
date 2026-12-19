@@ -14,10 +14,10 @@ update and delete rows and manage database connections.
 Here is a working example:
 
 ```java
-package dev.ehilynxin.simple_ql;
+package in.ehilynx.simple_ql;
 
-import dev.ehilynxin.simple_ql.data.Database;
-import dev.ehilynxin.simple_ql.data.Table;
+import in.ehilynx.simple_ql.data.Database;
+import in.ehilynx.simple_ql.data.Table;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -78,35 +78,17 @@ public class SimpleQLExample {
 
 # Installation
 
-## Maven
-
-1. Add this repository if you don't have it in your repositories.
-````xml
-<repository>
-    <id>efekosdev</id>
-    <url>https://efekos.dev/maven</url>
-</repository>
-````
-
-2. Add this dependency. Replace the version with the latest version, which is ![](https://badgen.net/github/release/efekos/SimpleQL) (without `v`).
 ````xml
 <dependency>
-    <groupId>dev.efekos</groupId>
+    <groupId>in.ehilynx</groupId>
     <artifactId>SimpleQL</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.1</version>
 </dependency> 
 ````
+or
 
-## Gradle
-
-1. Add this repository if you don't have it in your repositories
 ````gradle
-maven { url 'https://efekos.dev/maven' } 
-````
-
-2. Add this dependency. Replace the version with the latest version. which is ![](https://badgen.net/github/release/efekos/SimpleQL) (without `v`).
-````gradle
-implementation 'dev.efekos:SimpleQL:1.0.0' 
+implementation 'in.ehilynx:SimpleQL:1.1.1' 
 ````
 
 # License
